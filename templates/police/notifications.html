@@ -1,0 +1,3 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Notifications{% endblock %}
+{% block content %}<div class="card-panel">{% for item in notifications %}<div class="border-bottom py-3"><strong>{{ item.title }}</strong><p>{{ item.message }}</p></div>{% else %}<p>No notifications.</p>{% endfor %}</div>{% endblock %}

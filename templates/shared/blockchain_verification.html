@@ -1,0 +1,31 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Blockchain Verification{% endblock %}
+{% block content %}
+<div class="card-panel">
+  <p class="eyebrow">INTEGRITY CHECK</p><h1 class="h4">{{ complaint.reference }} · {{ complaint.title }}</h1>
+  {% if success_message %}<div class="alert alert-success">{{ success_message }}</div>{% endif %}
+  {% if error_message %}<div class="alert alert-warning">{{ error_message }}</div>{% endif %}
+  <div class="row g-3 mt-1">
+    <div class="col-lg-6"><div class="border rounded p-3 h-100">
+      <h2 class="h6">Database complaint hash</h2><code class="hash-value">{{ complaint.canonical_hash or 'Not generated' }}</code>
+    </div></div>
+    <div class="col-lg-6"><div class="border rounded p-3 h-100">
+      <h2 class="h6">Smart contract record</h2>
+      <p class="mb-2"><strong>Status:</strong> {{ chain_status }}</p>
+      <code class="hash-value">{{ chain_hash or 'No on-chain hash available' }}</code>
+      {% if chain_error %}<p class="small text-secondary mt-2 mb-0">{{ chain_error }}</p>{% endif %}
+    </div></div>
+  </div>
+  <h2 class="h5 mt-4">Blockchain Transactions</h2>
+  {% for tx in transactions %}<div class="border-bottom py-2">
+    <strong>{{ tx.transaction_type }}</strong> · {{ 'Confirmed' if tx.success else 'Failed / not confirmed' }}<br>
+    <small>Transaction: {{ tx.tx_hash or tx.error or 'Unavailable' }}</small>
+    {% if tx.block_number %}<br><small>Block {{ tx.block_number }}</small>{% endif %}
+  </div>{% else %}<p class="text-secondary">No blockchain transaction has been recorded.</p>{% endfor %}
+  {% if current_user.role in ('citizen', 'admin') and chain_status != 'Verified' %}
+  <form method="post" action="{{ url_for('blockchain.register_complaint', complaint_id=complaint.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-gold mt-3">Register Complaint Hash</button>
+  </form>{% endif %}
+</div>
+{% endblock %}

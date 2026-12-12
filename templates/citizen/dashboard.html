@@ -1,0 +1,20 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Citizen Dashboard{% endblock %}
+{% block content %}
+<section class="workspace-banner citizen-banner">
+  <div><p class="eyebrow">CITIZEN SERVICES</p><h1>Welcome, {{ current_user.name }}</h1>
+    <p>Submit a complaint, follow its progress and receive updates from the assigned officer.</p></div>
+  <a class="btn btn-gold" href="{{ url_for('citizen.new_complaint') }}">Submit a Complaint</a>
+</section>
+<div class="stat-grid">
+  <a class="stat-card" href="{{ url_for('citizen.complaints') }}"><span>Total Complaints</span><strong>{{ total_complaints }}</strong></a>
+  <a class="stat-card" href="{{ url_for('citizen.complaints') }}"><span>Pending Complaints</span><strong>{{ pending }}</strong></a>
+  <a class="stat-card" href="{{ url_for('citizen.complaints') }}"><span>Under Investigation</span><strong>{{ under_investigation }}</strong></a>
+  <a class="stat-card" href="{{ url_for('citizen.complaints') }}"><span>Resolved Complaints</span><strong>{{ resolved }}</strong></a>
+  <a class="stat-card" href="{{ url_for('citizen.notifications') }}"><span>Unread Notifications</span><strong>{{ unread }}</strong></a>
+</div>
+<div class="card-panel">
+  <div class="d-flex justify-content-between align-items-center mb-3"><div><p class="eyebrow mb-1">YOUR RECORDS</p><h2 class="h5 mb-0">Recent Complaints</h2></div><a class="btn btn-outline-secondary btn-sm" href="{{ url_for('citizen.complaints') }}">View all</a></div>
+  {% include "citizen/_complaint_table.html" %}
+</div>
+{% endblock %}

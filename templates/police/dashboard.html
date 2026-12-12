@@ -1,0 +1,35 @@
+{% extends "shared/base.html" %}
+{% block title %}Police Operations | CIVICSHIELD{% endblock %}
+{% block page_title %}Police Operations Dashboard{% endblock %}
+{% block content %}
+<section class="workspace-banner police-banner">
+  <div><p class="eyebrow">CASE MANAGEMENT</p><h1>Good day, {{ current_user.name }}</h1>
+    <p>Review assigned cases, record investigation work and keep complainants informed.</p></div>
+  <a class="btn btn-gold" href="{{ url_for('police.investigation_workspace') }}">Open Investigation Workspace</a>
+</section>
+<div class="stat-grid stat-grid-six police-stats">
+  <a class="stat-card" href="{{ url_for('police.complaints') }}"><span>Total Assigned Cases</span><strong>{{ total_assigned }}</strong></a>
+  <a class="stat-card" href="{{ url_for('police.new_complaints') }}"><span>New Complaints</span><strong>{{ new_count }}</strong></a>
+  <a class="stat-card" href="{{ url_for('police.status_updates') }}"><span>Pending Investigations</span><strong>{{ pending }}</strong></a>
+  <a class="stat-card" href="{{ url_for('police.investigation_workspace') }}"><span>Active Investigations</span><strong>{{ active }}</strong></a>
+  <a class="stat-card" href="{{ url_for('police.reports') }}"><span>Resolved Cases</span><strong>{{ resolved }}</strong></a>
+  <a class="stat-card stat-card-alert" href="{{ url_for('police.overdue_cases') }}"><span>Overdue Cases</span><strong>{{ overdue_count }}</strong></a>
+</div>
+<div class="row g-3">
+  <section class="col-xl-8"><div class="card-panel h-100">
+    <div class="d-flex justify-content-between align-items-center mb-3"><div><p class="eyebrow mb-1">YOUR CASELOAD</p><h2 class="h5 mb-0">Recently Assigned Cases</h2></div>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('police.complaints') }}">View all cases</a></div>
+    {% include "police/_complaint_table.html" %}
+  </div></section>
+  <aside class="col-xl-4"><div class="card-panel h-100">
+    <p class="eyebrow">OPERATIONS</p><h2 class="h5">Investigation actions</h2>
+    <div class="operation-links">
+      <a href="{{ url_for('police.new_complaints') }}">Acknowledge new assignments <span>›</span></a>
+      <a href="{{ url_for('police.evidence_review') }}">Review case evidence <span>›</span></a>
+      <a href="{{ url_for('police.status_updates') }}">Update case status <span>›</span></a>
+      <a href="{{ url_for('police.reports') }}">Review investigation reports <span>›</span></a>
+    </div>
+    <a class="btn btn-outline-primary mt-3" href="{{ url_for('police.notifications') }}">Notifications{% if unread %} ({{ unread }}){% endif %}</a>
+  </div></aside>
+</div>
+{% endblock %}

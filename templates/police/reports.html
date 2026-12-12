@@ -1,0 +1,18 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Investigation Reports{% endblock %}
+{% block content %}
+<section class="workspace-banner police-banner compact-banner">
+  <div><p class="eyebrow">CASE HISTORY</p><h1>Investigation Reports</h1>
+    <p>Status changes, investigation notes and recorded actions authored by your officer account.</p></div>
+</section>
+<div class="card-panel">
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Date</th><th>Complaint</th><th>Status</th><th>Investigation Note</th><th>Actions Taken</th></tr></thead>
+    <tbody>{% for update in updates %}
+      <tr><td>{{ update.created_at.strftime('%d %b %Y, %H:%M') }}</td>
+        <td><a href="{{ url_for('police.complaint_detail', complaint_id=update.complaint_id) }}">{{ update.complaint.reference }}</a></td>
+        <td>{{ update.status }}</td><td>{{ update.note }}</td><td>{{ update.actions_taken or '—' }}</td></tr>
+    {% else %}<tr><td colspan="5" class="text-center text-secondary">No investigation reports recorded yet.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

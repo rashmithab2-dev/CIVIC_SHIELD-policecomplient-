@@ -1,0 +1,22 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Investigation Monitoring{% endblock %}
+{% block content %}
+<section class="workspace-banner admin-banner compact-banner">
+  <div><p class="eyebrow">LIVE CASE OVERSIGHT</p><h1>Investigation Monitoring</h1>
+    <p>Open cases across all officers, with overdue cases highlighted against the configured escalation window.</p></div>
+</section>
+<div class="card-panel">
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Reference</th><th>Complaint</th><th>Assigned Officer</th><th>Station</th><th>Status</th><th>Last Updated</th><th>Service Level</th></tr></thead>
+    <tbody>{% for complaint in complaints %}
+      {% set active_assignment = namespace(value=None) %}
+      {% for assignment in complaint.assignments %}{% if assignment.active %}{% set active_assignment.value = assignment %}{% endif %}{% endfor %}
+      <tr><td>{{ complaint.reference }}</td><td>{{ complaint.title }}</td>
+        <td>{{ active_assignment.value.officer.name if active_assignment.value else 'Unassigned' }}</td>
+        <td>{{ complaint.station.name if complaint.station else (active_assignment.value.officer.station.name if active_assignment.value and active_assignment.value.officer.station else 'Not set') }}</td>
+        <td>{{ complaint.status }}</td><td>{{ complaint.updated_at.strftime('%d %b %Y, %H:%M') }}</td>
+        <td>{% if complaint.id in overdue_ids %}<span class="badge text-bg-danger">Overdue</span>{% else %}<span class="badge text-bg-success">Within window</span>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="7" class="text-center text-secondary">No open investigations.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

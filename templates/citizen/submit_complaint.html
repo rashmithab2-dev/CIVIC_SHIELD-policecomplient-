@@ -1,0 +1,20 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Submit Complaint{% endblock %}
+{% block content %}
+<div class="card-panel mx-auto" style="max-width:900px">
+  <h1 class="h4 mb-1">Register a Complaint</h1><p class="text-secondary mb-4">Do not use this prototype for emergencies or as an official FIR channel.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-3">
+      <div class="col-md-8"><label class="form-label">Complaint Title</label><input class="form-control" name="title" minlength="5" required></div>
+      <div class="col-md-4"><label class="form-label">Category</label><select class="form-select" name="category_id" required><option value="">Select category</option>{% for category in categories %}<option value="{{ category.id }}">{{ category.name }}</option>{% endfor %}</select></div>
+      <div class="col-12"><label class="form-label">Incident Description</label><textarea class="form-control" name="description" rows="5" minlength="20" required></textarea></div>
+      <div class="col-md-4"><label class="form-label">Incident Date</label><input class="form-control" type="date" name="incident_date" required></div>
+      <div class="col-md-4"><label class="form-label">Incident Time</label><input class="form-control" type="time" name="incident_time"></div>
+      <div class="col-md-4"><label class="form-label">Incident Location</label><input class="form-control" name="incident_location" required></div>
+      <div class="col-12"><label class="form-label">Additional Information</label><textarea class="form-control" name="additional_info" rows="3"></textarea></div>
+      <div class="col-12"><button class="btn btn-gold">Submit Complaint</button></div>
+    </div>
+  </form>
+</div>
+{% endblock %}

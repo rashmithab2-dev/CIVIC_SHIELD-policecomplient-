@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+instance/
+*.db
+uploads/evidence/*
+!uploads/evidence/.gitkeep
+node_modules/

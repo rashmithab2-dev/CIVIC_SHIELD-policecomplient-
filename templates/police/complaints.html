@@ -1,0 +1,9 @@
+{% extends "shared/base.html" %}
+{% block page_title %}{{ page_heading }}{% endblock %}
+{% block content %}
+<section class="workspace-banner police-banner compact-banner">
+  <div><p class="eyebrow">POLICE OPERATIONS</p><h1>{{ page_heading }}</h1>
+  <p>Only cases actively assigned to your officer account are shown here.</p></div>
+</section>
+<div class="card-panel">{% include "police/_complaint_table.html" %}</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Officer Profile{% endblock %}
+{% block content %}
+<section class="workspace-banner police-banner compact-banner">
+  <div><p class="eyebrow">ACCOUNT</p><h1>Officer Profile</h1>
+    <p>Maintain your contact details for case assignment and notifications.</p></div>
+</section>
+<div class="card-panel mx-auto" style="max-width:680px">
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="form-label">Full name</label><input class="form-control mb-3" name="name" value="{{ current_user.name }}" required>
+    <label class="form-label">Email address</label><input class="form-control mb-3" value="{{ current_user.email }}" disabled>
+    <label class="form-label">Phone</label><input class="form-control mb-3" name="phone" value="{{ current_user.phone or '' }}">
+    <label class="form-label">Language</label><select class="form-select mb-3" name="language">
+      <option value="en" {% if current_user.language=='en' %}selected{% endif %}>English</option>
+      <option value="te" {% if current_user.language=='te' %}selected{% endif %}>Telugu</option>
+      <option value="hi" {% if current_user.language=='hi' %}selected{% endif %}>Hindi</option>
+    </select><button class="btn btn-gold">Save Profile</button>
+  </form>
+</div>
+{% endblock %}

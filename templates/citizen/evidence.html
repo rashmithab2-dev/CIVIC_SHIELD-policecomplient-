@@ -1,0 +1,15 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Evidence Upload{% endblock %}
+{% block content %}
+<div class="card-panel mx-auto" style="max-width:760px">
+  <h1 class="h4">Evidence for {{ complaint.reference }}</h1>
+  <p class="text-secondary">Accepted: PNG, JPG, PDF, TXT, DOC and DOCX. Maximum size is configured by the server.</p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input class="form-control mb-3" type="file" name="file" required>
+    <button class="btn btn-gold">Secure Upload</button>
+  </form>
+  <hr>
+  {% for item in complaint.evidence %}<div class="d-flex justify-content-between py-2"><span>{{ item.original_name }}</span><code>{{ item.sha256[:20] }}...</code></div>{% else %}<p class="text-secondary">No evidence uploaded yet.</p>{% endfor %}
+</div>
+{% endblock %}

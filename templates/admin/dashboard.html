@@ -1,0 +1,45 @@
+{% extends "shared/base.html" %}
+{% block title %}Government Administration | CIVICSHIELD{% endblock %}
+{% block page_title %}Government Administration{% endblock %}
+{% block content %}
+<section class="workspace-banner admin-banner">
+  <div><p class="eyebrow">CENTRAL OVERSIGHT</p><h1>Government Operations Overview</h1>
+    <p>Monitor citizen services, police capacity, complaint assignments and service timelines.</p></div>
+  <a class="btn btn-gold" href="{{ url_for('admin.assignments') }}">Review Assignments</a>
+</section>
+<div class="stat-grid admin-stat-grid">
+  <a class="stat-card" href="{{ url_for('admin.citizens') }}"><span>Total Citizens</span><strong>{{ total_citizens }}</strong></a>
+  <a class="stat-card" href="{{ url_for('admin.officers') }}"><span>Total Police Officers</span><strong>{{ total_officers }}</strong></a>
+  <a class="stat-card" href="{{ url_for('admin.stations') }}"><span>Total Police Stations</span><strong>{{ total_stations }}</strong></a>
+  <a class="stat-card" href="{{ url_for('admin.complaints') }}"><span>Total Complaints</span><strong>{{ total_complaints }}</strong></a>
+  <a class="stat-card" href="{{ url_for('admin.assignments') }}"><span>Pending Complaints</span><strong>{{ pending }}</strong></a>
+  <a class="stat-card" href="{{ url_for('admin.monitoring') }}"><span>Active Investigations</span><strong>{{ active }}</strong></a>
+  <a class="stat-card" href="{{ url_for('admin.assignments') }}"><span>Unassigned Complaints</span><strong>{{ unassigned_count }}</strong></a>
+  <a class="stat-card" href="{{ url_for('admin.reports') }}"><span>Resolved Complaints</span><strong>{{ resolved }}</strong></a>
+  <a class="stat-card stat-card-alert" href="{{ url_for('admin.monitoring') }}"><span>Overdue Complaints</span><strong>{{ overdue_count }}</strong></a>
+</div>
+<div class="row g-3">
+  <section class="col-xl-7"><div class="card-panel h-100"><div class="d-flex justify-content-between align-items-center mb-3">
+    <div><p class="eyebrow mb-1">SYSTEM-WIDE INTAKE</p><h2 class="h5 mb-0">Complaints by Category</h2></div>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin.analytics') }}">Analytics</a></div>
+    <canvas id="categoryChart"></canvas></div></section>
+  <aside class="col-xl-5"><div class="card-panel h-100">
+    <p class="eyebrow">MANAGEMENT SHORTCUTS</p><h2 class="h5">Administration</h2>
+    <div class="operation-links admin-operations">
+      <a href="{{ url_for('admin.monitoring') }}">Monitor open investigations <span>›</span></a>
+      <a href="{{ url_for('admin.reports') }}">Generate system report <span>›</span></a>
+      <a href="{{ url_for('admin.blockchain_monitoring') }}">Review blockchain activity <span>›</span></a>
+      <a href="{{ url_for('admin.audit') }}">Inspect audit logs <span>›</span></a>
+    </div>
+  </div></aside>
+</div>
+<section class="card-panel mt-3"><div class="d-flex justify-content-between align-items-center mb-3">
+  <div><p class="eyebrow mb-1">RECENT INTAKE</p><h2 class="h5 mb-0">Latest Complaints</h2></div>
+  <a href="{{ url_for('admin.complaints') }}">All complaints</a></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Reference</th><th>Complaint</th><th>Citizen</th><th>Status</th><th>Received</th></tr></thead><tbody>
+  {% for complaint in latest %}<tr><td>{{ complaint.reference }}</td><td>{{ complaint.title }}</td><td>{{ complaint.citizen.name }}</td><td>{{ complaint.status }}</td><td>{{ complaint.created_at.strftime('%d %b %Y') }}</td></tr>
+  {% else %}<tr><td colspan="5" class="text-center text-secondary">No complaints have been received.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script>new Chart(document.getElementById('categoryChart'),{type:'bar',data:{labels:{{ categories|map(attribute=0)|list|tojson }},datasets:[{label:'Complaints',data:{{ categories|map(attribute=1)|list|tojson }},backgroundColor:'#C7A45B'}]},options:{plugins:{legend:{display:false}}}});</script>
+{% endblock %}

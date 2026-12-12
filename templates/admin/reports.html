@@ -1,0 +1,23 @@
+{% extends "shared/base.html" %}
+{% block page_title %}System Reports{% endblock %}
+{% block content %}
+<section class="workspace-banner admin-banner compact-banner">
+  <div><p class="eyebrow">SYSTEM REPORTING</p><h1>Complaint Reports</h1>
+    <p>Current complaint volume by status and category, including overdue active cases.</p></div>
+  <a class="btn btn-gold" href="{{ url_for('admin.reports', format='csv') }}">Download CSV</a>
+</section>
+<div class="stat-grid admin-report-stats">
+  <div class="stat-card"><span>Total Complaints</span><strong>{{ total }}</strong></div>
+  <div class="stat-card"><span>Overdue Active Cases</span><strong>{{ overdue_count }}</strong></div>
+</div>
+<div class="row g-3">
+  <section class="col-lg-6"><div class="card-panel"><h2 class="h5">Complaints by Status</h2>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody>
+      {% for status, count in statuses %}<tr><td>{{ status }}</td><td>{{ count }}</td></tr>{% else %}<tr><td colspan="2">No data.</td></tr>{% endfor %}
+    </tbody></table></div></div></section>
+  <section class="col-lg-6"><div class="card-panel"><h2 class="h5">Complaints by Category</h2>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Category</th><th>Count</th></tr></thead><tbody>
+      {% for category, count in categories %}<tr><td>{{ category }}</td><td>{{ count }}</td></tr>{% else %}<tr><td colspan="2">No data.</td></tr>{% endfor %}
+    </tbody></table></div></div></section>
+</div>
+{% endblock %}

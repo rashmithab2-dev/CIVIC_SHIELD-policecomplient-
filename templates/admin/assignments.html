@@ -1,0 +1,26 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Assign Complaints{% endblock %}
+{% block content %}
+<section class="workspace-banner admin-banner compact-banner">
+  <div><p class="eyebrow">CASE ALLOCATION</p><h1>Assign Complaints</h1>
+    <p>Allocate incoming work to active police officers. Reassigning closes the prior active assignment.</p></div>
+</section>
+<div class="card-panel">
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Reference</th><th>Complaint / Citizen</th><th>Status</th><th>Current Officer</th><th>Assign or Reassign</th></tr></thead>
+    <tbody>{% for complaint in complaints %}
+      {% set active_assignment = namespace(value=None) %}
+      {% for assignment in complaint.assignments %}{% if assignment.active %}{% set active_assignment.value = assignment %}{% endif %}{% endfor %}
+      <tr><td><strong>{{ complaint.reference }}</strong><br><small>{{ complaint.created_at.strftime('%d %b %Y') }}</small></td>
+        <td>{{ complaint.title }}<br><small>{{ complaint.citizen.name }}</small></td><td>{{ complaint.status }}</td>
+        <td>{{ active_assignment.value.officer.name if active_assignment.value else 'Unassigned' }}</td>
+        <td><form class="d-flex gap-2" method="post" action="{{ url_for('admin.assign', complaint_id=complaint.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="return_to" value="assignments">
+          <select class="form-select form-select-sm" name="officer_id" required aria-label="Select officer for {{ complaint.reference }}">
+            <option value="">Select officer</option>{% for officer in officers %}
+            <option value="{{ officer.id }}" {% if active_assignment.value and active_assignment.value.officer_id == officer.id %}selected{% endif %}>{{ officer.name }}</option>
+            {% endfor %}</select><button class="btn btn-gold btn-sm">Assign</button></form></td></tr>
+    {% else %}<tr><td colspan="5" class="text-center text-secondary">No complaints are available for assignment.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

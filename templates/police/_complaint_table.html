@@ -1,0 +1,3 @@
+<div class="table-wrap"><table class="table"><thead><tr><th>Reference</th><th>Complaint</th><th>Priority</th><th>Status</th><th>Submitted</th><th></th></tr></thead><tbody>
+{% for complaint in complaints %}<tr><td><strong>{{ complaint.reference }}</strong></td><td>{{ complaint.title }}</td><td>{{ complaint.priority }}</td><td><span class="status-badge">{{ complaint.status }}</span></td><td>{{ complaint.created_at.strftime('%d %b %Y') }}</td><td><a class="btn btn-outline-secondary btn-sm" href="{{ url_for('police.complaint_detail', complaint_id=complaint.id) }}">Open Case</a></td></tr>{% else %}<tr><td colspan="6" class="text-secondary text-center">No matching assigned cases.</td></tr>{% endfor %}
+</tbody></table></div>

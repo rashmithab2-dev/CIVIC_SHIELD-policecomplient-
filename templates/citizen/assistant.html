@@ -1,0 +1,10 @@
+{% extends "shared/base.html" %}
+{% block page_title %}AI Complaint Assistant{% endblock %}
+{% block content %}
+<div class="card-panel mx-auto" style="max-width:760px">
+  <h1 class="h4"><i data-lucide="bot"></i> Complaint Assistant</h1>
+  <p class="text-secondary">Local prototype assistant. It is not a police officer or emergency service.</p>
+  {% if reply %}<div class="alert alert-light border"><strong>Assistant:</strong> {{ reply }}</div>{% endif %}
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="input-group"><input class="form-control" name="message" value="{{ message }}" placeholder="Ask about registration, evidence or tracking..." required><button class="btn btn-gold">Send</button></div></form>
+</div>
+{% endblock %}

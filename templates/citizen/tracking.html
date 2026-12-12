@@ -1,0 +1,9 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Complaint Tracking{% endblock %}
+{% block content %}
+<div class="card-panel mx-auto" style="max-width:760px">
+  <h1 class="h4">Track Your Complaint</h1>
+  <form method="post" class="d-flex gap-2 mb-4"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input class="form-control" name="reference" placeholder="CMP-2026-0001" required><button class="btn btn-gold">Track</button></form>
+  {% if complaint %}<div class="d-flex justify-content-between"><strong>{{ complaint.reference }}</strong><span class="status-badge">{{ complaint.status }}</span></div><h2 class="h5 mt-3">{{ complaint.title }}</h2><div class="timeline">{% for update in complaint.updates %}<div class="timeline-item"><strong>{{ update.status }}</strong><p>{{ update.note }}</p></div>{% else %}<div class="timeline-item"><strong>Submitted</strong><p>Complaint was received.</p></div>{% endfor %}</div>{% endif %}
+</div>
+{% endblock %}

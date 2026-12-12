@@ -1,0 +1,11 @@
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Reference</th><th>Title</th><th>Category</th><th>Status</th><th>Submitted</th><th></th></tr></thead>
+  <tbody>
+  {% for complaint in complaints %}
+  <tr><td><strong>{{ complaint.reference }}</strong></td><td>{{ complaint.title }}</td><td>{{ complaint.category.name }}</td>
+    <td><span class="status-badge status-{{ complaint.status|replace(' ','-') }}">{{ complaint.status }}</span></td>
+    <td>{{ complaint.created_at.strftime('%d %b %Y') }}</td>
+    <td><a class="btn btn-outline-secondary btn-sm" href="{{ url_for('citizen.complaint_detail', complaint_id=complaint.id) }}">View</a></td></tr>
+  {% else %}<tr><td colspan="6" class="text-secondary text-center py-4">No complaints submitted yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>

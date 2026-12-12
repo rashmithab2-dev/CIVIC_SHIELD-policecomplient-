@@ -1,0 +1,10 @@
+{
+  "name": "civicshield-blockchain",
+  "private": true,
+  "scripts": {
+    "compile": "node blockchain/scripts/compile.js"
+  },
+  "devDependencies": {
+    "solc": "0.8.20"
+  }
+}

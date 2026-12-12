@@ -1,0 +1,21 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Blockchain Monitoring{% endblock %}
+{% block content %}
+<section class="workspace-banner admin-banner compact-banner">
+  <div><p class="eyebrow">INTEGRITY LEDGER</p><h1>Blockchain Monitoring</h1>
+    <p>Transaction outcomes are displayed as recorded; failed or unavailable writes are not represented as confirmed.</p></div>
+</section>
+<div class="stat-grid admin-report-stats">
+  <div class="stat-card"><span>Recorded Transactions</span><strong>{{ total }}</strong></div>
+  <div class="stat-card"><span>Confirmed</span><strong>{{ confirmed }}</strong></div>
+  <div class="stat-card"><span>Failed / Unconfirmed</span><strong>{{ failed }}</strong></div>
+</div>
+<div class="card-panel"><div class="table-wrap"><table class="table">
+  <thead><tr><th>Recorded</th><th>Complaint</th><th>Type</th><th>Outcome</th><th>Block</th><th>Transaction</th><th>Event hash</th></tr></thead>
+  <tbody>{% for tx in transactions %}<tr><td>{{ tx.timestamp.strftime('%d %b %Y, %H:%M') if tx.timestamp else '—' }}</td>
+    <td>{{ tx.complaint.reference if tx.complaint else tx.complaint_id }}</td><td>{{ tx.transaction_type }}</td>
+    <td>{% if tx.success %}<span class="badge text-bg-success">Confirmed</span>{% else %}<span class="badge text-bg-warning">Unconfirmed</span>{% endif %}</td>
+    <td>{{ tx.block_number or '—' }}</td><td><code>{{ tx.tx_hash or tx.error or 'Unavailable' }}</code></td><td><code>{{ tx.event_hash }}</code></td></tr>
+  {% else %}<tr><td colspan="7" class="text-center text-secondary">No blockchain transactions recorded.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Evidence Review{% endblock %}
+{% block content %}
+<section class="workspace-banner police-banner compact-banner">
+  <div><p class="eyebrow">ASSIGNED CASES ONLY</p><h1>Evidence Review</h1>
+    <p>Access evidence attached to active case assignments and verify its stored SHA-256 integrity hash.</p></div>
+</section>
+<div class="card-panel">
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Evidence</th><th>Complaint</th><th>Uploaded</th><th>SHA-256</th><th>Actions</th></tr></thead>
+    <tbody>{% for item in evidence %}
+      <tr><td>{{ item.original_name }}</td><td><a href="{{ url_for('police.complaint_detail', complaint_id=item.complaint_id) }}">{{ item.complaint.reference }}</a></td>
+        <td>{{ item.uploaded_at.strftime('%d %b %Y') }}</td><td><code>{{ item.sha256[:16] }}…</code></td>
+        <td><a class="btn btn-outline-secondary btn-sm" href="{{ url_for('citizen.download_evidence', evidence_id=item.id) }}">Download</a>
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('blockchain.verify_evidence', evidence_id=item.id) }}">Verify Hash</a></td></tr>
+    {% else %}<tr><td colspan="5" class="text-center text-secondary">No evidence is attached to your assigned cases.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

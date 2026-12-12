@@ -1,0 +1,29 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Complaint Details{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card-panel mb-3">
+      <div class="d-flex justify-content-between"><div><span class="text-secondary">Reference</span><h1 class="h4">{{ complaint.reference }}</h1></div><span class="status-badge status-{{ complaint.status|replace(' ','-') }}">{{ complaint.status }}</span></div>
+      <h2 class="h5 mt-3">{{ complaint.title }}</h2><p>{{ complaint.description }}</p>
+      <div class="row text-secondary"><div class="col-md-4"><strong>Category</strong><br>{{ complaint.category.name }}</div><div class="col-md-4"><strong>Incident</strong><br>{{ complaint.incident_date }} {{ complaint.incident_time or '' }}</div><div class="col-md-4"><strong>Location</strong><br>{{ complaint.incident_location }}</div></div>
+      {% if complaint.ai_summary %}<div class="alert alert-light border mt-3 mb-0"><strong>AI summary:</strong> {{ complaint.ai_summary }}<br><small>Suggested category: {{ complaint.ai_category }} · Suggested priority: {{ complaint.priority }}</small></div>{% endif %}
+    </div>
+    <div class="card-panel">
+      <h2 class="h5">Investigation Timeline</h2><div class="timeline">{% for item in timeline %}<div class="timeline-item"><strong>{{ item.status }}</strong><p class="mb-1">{{ item.note }}</p><small class="text-secondary">{{ item.date.strftime('%d %b %Y, %H:%M') }}</small></div>{% endfor %}</div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card-panel mb-3">
+      <h2 class="h5">Evidence</h2>
+      {% for item in complaint.evidence %}<div class="border-bottom py-2"><strong>{{ item.original_name }}</strong><br><small>{{ item.size_bytes // 1024 }} KB · {{ item.sha256[:16] }}...</small><div class="mt-2"><a class="btn btn-outline-secondary btn-sm" href="{{ url_for('citizen.download_evidence', evidence_id=item.id) }}">Download</a><a class="btn btn-outline-secondary btn-sm" href="{{ url_for('blockchain.verify_evidence', evidence_id=item.id) }}">Verify</a></div></div>{% else %}<p class="text-secondary">No evidence uploaded.</p>{% endfor %}
+      <a class="btn btn-gold btn-sm mt-3" href="{{ url_for('citizen.evidence_upload', complaint_id=complaint.id) }}">Upload Evidence</a>
+    </div>
+    <div class="card-panel mb-3"><h2 class="h5">Blockchain</h2><p class="small text-secondary">SHA-256 hash: {{ complaint.canonical_hash[:32] if complaint.canonical_hash }}...</p><a class="btn btn-outline-secondary btn-sm" href="{{ url_for('blockchain.complaint_verification', complaint_id=complaint.id) }}">View Verification</a></div>
+    <div class="card-panel mb-3"><h2 class="h5">Acknowledgement</h2><a class="btn btn-outline-secondary btn-sm" href="{{ url_for('citizen.acknowledgement', complaint_id=complaint.id) }}">Download PDF</a><a class="btn btn-outline-secondary btn-sm" href="{{ url_for('citizen.qr_code', complaint_id=complaint.id) }}">Verification QR</a></div>
+    {% if complaint.status in ('Resolved','Closed') and not complaint.feedback %}
+    <div class="card-panel"><h2 class="h5">Feedback</h2><form method="post" action="{{ url_for('citizen.feedback', complaint_id=complaint.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select class="form-select mb-2" name="rating" required><option value="">Rating</option>{% for n in range(1,6) %}<option value="{{ n }}">{{ n }}</option>{% endfor %}</select><textarea class="form-control mb-2" name="comments" placeholder="Comments"></textarea><button class="btn btn-gold btn-sm">Submit Feedback</button></form></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

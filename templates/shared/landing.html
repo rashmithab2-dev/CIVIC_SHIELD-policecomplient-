@@ -1,0 +1,61 @@
+{% extends "shared/base.html" %}
+{% block title %}CIVICSHIELD | Secure Complaint Management{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <div class="prototype-badge"><i data-lucide="badge-check"></i> Academic & Hackathon Prototype</div>
+    <h1>A Smarter Approach to<br><span>Complaint Management.</span></h1>
+    <p>Securely submit complaints, follow investigations with clarity and verify records using blockchain-backed integrity.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold btn-lg" href="{{ url_for('auth.register') if not current_user.is_authenticated else url_for('citizen.new_complaint') }}">Register a Complaint</a>
+      <a class="btn btn-outline-light btn-lg" href="{{ url_for('auth.login') }}">Track Complaint</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="shield-visual"><i data-lucide="shield-check"></i></div>
+  </div>
+</section>
+<section class="feature-section">
+  <div class="section-heading"><p>CAPABILITIES</p><h2>Built for trust, transparency and action</h2></div>
+  <div class="feature-grid">
+    <article><i data-lucide="brain-circuit"></i><h3>AI-Powered Assistance</h3><p>Local classification, summaries, duplicate detection and priority suggestions.</p></article>
+    <article><i data-lucide="blocks"></i><h3>Blockchain Verification</h3><p>Complaint and evidence hashes recorded through an auditable Ethereum-compatible contract.</p></article>
+    <article><i data-lucide="lock-keyhole"></i><h3>Secure Evidence</h3><p>Validated uploads, randomized filenames and SHA-256 integrity verification.</p></article>
+  </div>
+</section>
+<section class="feature-section">
+  <div class="section-heading">
+    <p>STAFF ACCESS</p>
+    <h2>Police and administration workspaces</h2>
+    <p>These workspaces require an authorized staff account. Sign in to be taken to the workspace assigned to your role.</p>
+  </div>
+  <div class="row justify-content-center g-3">
+    <div class="col-md-5">
+      <div class="card-panel h-100">
+        <h3 class="h5">Police Workspace</h3>
+        <p>Review assigned complaints and manage investigation updates.</p>
+        <a class="btn btn-outline-primary" href="{{ url_for('police.dashboard') }}">Open Police Workspace</a>
+      </div>
+    </div>
+    <div class="col-md-5">
+      <div class="card-panel h-100">
+        <h3 class="h5">Administration Workspace</h3>
+        <p>Manage complaints, officers, stations and system oversight.</p>
+        <a class="btn btn-outline-primary" href="{{ url_for('admin.dashboard') }}">Open Administration Workspace</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="how-section">
+  <div class="section-heading"><p>HOW IT WORKS</p><h2>From submission to resolution</h2></div>
+  <div class="steps">
+    <div><span>1</span><h3>Submit</h3><p>Create an account and register the complaint.</p></div>
+    <div><span>2</span><h3>Track</h3><p>Follow the investigation timeline and notifications.</p></div>
+    <div><span>3</span><h3>Verify</h3><p>Check complaint and evidence integrity securely.</p></div>
+  </div>
+</section>
+<footer class="public-footer">
+  <strong>CIVICSHIELD</strong>
+  <p>This prototype is not an official police, FIR or emergency-response service. In an emergency, contact the appropriate official local authority.</p>
+</footer>
+{% endblock %}

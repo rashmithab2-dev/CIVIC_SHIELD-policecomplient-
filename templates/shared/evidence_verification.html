@@ -1,0 +1,32 @@
+{% extends "shared/base.html" %}
+{% block page_title %}Evidence Integrity Verification{% endblock %}
+{% block content %}
+<div class="card-panel mx-auto" style="max-width:820px">
+  <p class="eyebrow">EVIDENCE INTEGRITY</p><h1 class="h4">{{ evidence.original_name }}</h1>
+  <p class="text-secondary">Complaint <a href="{{ url_for('blockchain.complaint_verification', complaint_id=evidence.complaint_id) }}">{{ evidence.complaint.reference }}</a></p>
+  {% if success_message %}<div class="alert alert-success">{{ success_message }}</div>{% endif %}
+  {% if error_message %}<div class="alert alert-warning">{{ error_message }}</div>{% endif %}
+  <div class="row g-3">
+    <div class="col-md-6"><div class="border rounded p-3 h-100">
+      <h2 class="h6">Uploaded file integrity</h2>
+      <div class="alert {% if verified %}alert-success{% else %}alert-danger{% endif %}">
+        {% if verified %}Verified: current file hash matches the stored upload hash.{% else %}Failed: file is missing or its hash differs from the stored upload hash.{% endif %}
+      </div>
+      <p><strong>Stored SHA-256:</strong><br><code class="hash-value">{{ evidence.sha256 }}</code></p>
+      <p class="mb-0"><strong>Current SHA-256:</strong><br><code class="hash-value">{{ current_hash or 'Unavailable' }}</code></p>
+    </div></div>
+    <div class="col-md-6"><div class="border rounded p-3 h-100">
+      <h2 class="h6">Blockchain registration</h2>
+      {% if blockchain_verified is sameas true %}<div class="alert alert-success">Verified: the smart contract contains this evidence hash.</div>
+      {% elif blockchain_verified is sameas false %}<div class="alert alert-danger">{{ blockchain_status }}.</div>
+      {% else %}<div class="alert alert-warning">Not verified: {{ blockchain_status }}.</div>{% endif %}
+      {% if blockchain_error %}<p class="small text-secondary">{{ blockchain_error }}</p>{% endif %}
+      {% if blockchain_verified is not sameas true %}
+      <form method="post" action="{{ url_for('blockchain.register_evidence', evidence_id=evidence.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-gold">Register Evidence Hash on Blockchain</button>
+      </form>{% endif %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}
